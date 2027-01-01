@@ -1,7 +1,7 @@
 ---
 name: apple-calendar
 description: Create, search, edit or check one Apple Calendar event on iPhone (timed or all day), inspect dates and calendars; verify the exact result and avoid duplicates or unintended changes.
-keywords: [calendar, apple calendar, ios, event, all day, repeat, schedule, duplicate, search, edit, discard]
+keywords: [calendar, apple calendar, ios, event, all day, repeat, custom recurrence, weekly, monthly, yearly, schedule, duplicate, search, edit, discard]
 platform: ios
 bundle_id: com.apple.mobilecal
 author: rohitsux
@@ -36,7 +36,19 @@ Use the stable ids instead. On the day, month and year views: `add-plus-button`,
 5. For a timed event, tap the start time button, then set each wheel by typing its value, the hour, then the minutes, then `AM` or `PM` if present. Typing a wheel is reliable; swiping one is not. Ends follows Starts and keeps the gap, so touch it only when a different length was asked for. A narrow space sits before `AM` and `PM`, so normalize whitespace before comparing a time.
 6. To repeat, collapse any open picker, tap `repeat-cell`, then tap the option by its id. The collapsed row and the open list both show `Never`, so a label match there is ambiguous. Check that `repeat-cell` now reads the option you chose.
 7. Type the title into `title-field` last, addressing it by that id rather than a ref. Done can become enabled after a date change even before a title exists; explicitly read the title value instead of using Done as proof.
-8. Read back the title, date, time and repeat value, then tap `add-button` once.
+8. For a custom rule, follow the preview checks below first. Read back the title, date, time and repeat value, then tap `add-button` once.
+
+## Preview a custom repeat rule on a new event
+
+Tested on iOS 18.5 with a private local calendar. Confirm the start date, pattern and whether the series should end. For a preview, stop before saving. Never change an existing series or discard someone else's draft.
+
+1. From the new event's Repeat menu, choose `Custom`. Wait for the `Frequency` cell (initially `Daily`), tap it and check that the list contains all four choices. A tap during the transition can report success with the menu still closed. If the list is absent, wait for a stable Custom screen and reopen Frequency once.
+2. Choose the frequency and verify its cell value. For an interval of one, leave `Every` alone. The start date contributes the first selection. For a two-part rule that includes it, tap only the additional item:
+   - **Weekly**: Check the selected cell just before the start weekday. For a Friday start and Monday plus Friday meetings, tap `Monday` only.
+   - **Monthly**: Keep `Each` selected for calendar dates. For the 1st and 15th starting on the 1st, tap `15`. The tree can list 1 after 31. Match the number, never its position.
+   - **Yearly**: Leave `Days of Week` off for fixed dates. For January and July starting in January, tap `Jul`. The month list can put Jan last.
+3. Read the full `Event will occur` sentence near the bottom. The earlier text can still say just `every month` even when two dates are active. If the full sentence omits a choice or includes an extra one, stop and check the start date and selections.
+4. Tap the back button labeled `New Event`. Require the separate `Repeats` sentence to match the full rule. The Repeat cell alone says only `Custom`. Check `End Repeat` separately: `Never` means the series has no end. Do not save an unconfirmed or mismatched series. For an explicitly disposable preview, choose Cancel, then Discard Changes and wait for the editor to disappear.
 
 ## Verify
 
